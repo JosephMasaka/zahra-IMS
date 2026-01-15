@@ -1,0 +1,62 @@
+.zims-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ICON */
+.zims-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+  position: relative;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+/* subtle inventory box lines */
+.zims-icon::before,
+.zims-icon::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+}
+
+.zims-icon::after {
+  inset: 11px;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* TEXT */
+.zims-text h1 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.1;
+  letter-spacing: 3px;
+}
+
+.zims-text p {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #6b7280;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* HOVER EFFECT */
+.zims-logo:hover .zims-icon {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45);
+}

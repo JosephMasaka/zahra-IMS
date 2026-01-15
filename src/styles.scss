@@ -1,1 +1,124 @@
+/* Import Tailwind core */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 @import "tailwindcss";
+
+/* Smooth transition */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Light theme */
+:root,
+.theme-light {
+  --color-bg: 249, 250, 251;
+  --color-text: 17, 24, 39;
+  --color-card: 255, 255, 255;
+  --color-border: 229, 231, 235;
+  --color-primary: 79, 70, 229;
+  --color-muted: 100, 116, 139;
+  --color-foreground: 31, 41, 55;
+}
+
+/* Dark theme */
+.theme-dark {
+  --color-bg: 15, 23, 42;
+  --color-text: 241, 245, 249;
+  --color-card: 30, 41, 59;
+  --color-border: 51, 65, 85;
+  --color-primary: 129, 140, 248;
+  --color-muted: 148, 163, 184;
+  --color-foreground: 226, 232, 240;
+}
+
+/* Reusable colors */
+.bg-base {
+  background-color: rgb(var(--color-bg));
+}
+
+.bg-card {
+  background-color: rgb(var(--color-card));
+}
+
+.text-base,
+.text-theme {
+  color: rgb(var(--color-text));
+}
+
+.text-muted {
+  color: rgb(var(--color-muted));
+}
+
+.border-base {
+  border-color: rgb(var(--color-border));
+}
+
+.bg-primary {
+  background-color: rgb(var(--color-primary));
+  color: #fff;
+}
+
+.text-primary {
+  color: rgb(var(--color-primary));
+}
+
+.text-foreground {
+  color: rgb(var(--color-foreground));
+}
+
+.text-warning {
+  color: red;
+}
+
+/* Custom scrollbar that adapts to theme */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--color-primary), 0.4) rgba(var(--color-border), 0.2);
+}
+
+/* Chrome, Edge, Safari */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(var(--color-border), 0.2);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(var(--color-primary), 0.4);
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--color-primary), 0.6);
+}
+
+
+/* Collapsed Sidebar submenu hover */
+.sidebar-collapsed .submenu-hover {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: 220px;
+  background-color: rgb(var(--color-card));
+  border: 1px solid rgb(var(--color-border));
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+}
+
+.sidebar-collapsed li:hover > .submenu-hover {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}

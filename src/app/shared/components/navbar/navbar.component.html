@@ -1,0 +1,117 @@
+<header
+  class="bg-card border-base 
+         px-4 py-3 flex items-center justify-between transition-colors duration-300 rounded-xl margin-custom"
+>
+  <!-- Left Section -->
+  <div class="flex items-center gap-4">
+    <!-- Mobile Hamburger -->
+    <button id="mobile-collapse" class="md:hidden text-muted focus:outline-none">
+      <div class="w-6 h-6 flex flex-col justify-between">
+        <span class="block w-full h-0.5 bg-theme"></span>
+        <span class="block w-full h-0.5 bg-theme"></span>
+        <span class="block w-full h-0.5 bg-theme"></span>
+      </div>
+    </button>
+
+    <!-- User Dropdown Wrapper -->
+    <div class="relative inline-block text-left">
+      <!-- Button -->
+      <button
+        class="flex items-center gap-2 focus:outline-none border border-base rounded-lg px-2 py-1 ml-4 cursor-pointer"
+        (click)="toggleDropdown('user')"
+      >
+        <span class="w-9 h-9 rounded-full overflow-hidden">
+          <img
+            [src]="user?.avatar || 'assets/images/avatar.png'"
+            alt="super admin"
+            class="w-full h-full object-cover border border-base"
+          />
+        </span>
+        <span class="hidden md:inline text-theme text-sm font-semibold">
+          {{ user?.name }}
+        </span>
+        <i class="bi bi-chevron-down text-primary md:inline text-theme mx-1"></i>
+      </button>
+
+      <!-- Dropdown -->
+      <div
+        *ngIf="showUserDropdown"
+        class="absolute right-0 mt-2 w-48 bg-card border border-base rounded-lg shadow-lg z-50"
+      >
+        <a
+          routerLink="/profile"
+          class="flex items-center gap-2 px-4 py-2 hover:bg-primary/10 text-theme transition cursor-pointer"
+        >
+          <i class="bi bi-person"></i>
+          <span class="ml-2">My Profile</span>
+        </a>
+        <button
+          (click)="logout()"
+          class="w-full text-left flex items-center gap-2 px-4 py-2 hover:bg-primary/10 text-theme transition cursor-pointer"
+        >
+          <i class="bi bi-power"></i>
+          <span class="ml-2">Logout</span>
+        </button>
+
+        <hr/>
+        <!-- Theme Toggle --> 
+    <div class="relative inline-flex bg-gray-500 rounded-full p-1 transition shadow-sm items-center my-1 mx-4"> 
+      <button *ngFor="let t of themes" (click)="setTheme(t)" class="flex items-center justify-center w-7 h-7 rounded-full transition-all hover:scale-105" [class.bg-white]="themeService.theme() === t && (t === 'light' || (t === 'system' && themeService.theme() !== 'dark'))" [class.bg-gray-900]="themeService.theme() === t && t === 'dark'" [class.text-yellow-500]="themeService.theme() === 'light'" [class.text-gray-200]="themeService.theme() === 'dark'" [class.text-blue-500]="themeService.theme() === 'system'" > 
+        <ng-container [ngSwitch]="t"> 
+          <i *ngSwitchCase="'light'" class="bi bi-sun-fill cursor-pointer"></i> 
+          <i *ngSwitchCase="'dark'" class="bi bi-moon-stars-fill cursor-pointer"></i> 
+          <i *ngSwitchCase="'system'" class="bi bi-laptop cursor-pointer"></i> 
+        </ng-container> 
+      </button> 
+    </div>
+      </div>
+    </div>
+
+    
+  </div>
+
+  <!-- Right Section -->
+  <div class="flex items-center gap-4">
+    <!-- Theme Toggle --> 
+    
+
+    <!-- Language Selector -->
+    <div class="relative">
+      <button
+        class="flex items-center gap-1 px-3 py-2 rounded-lg bg-base text-theme hover:bg-primary/10 transition focus:outline-none border border-base cursor-pointer"
+        (click)="toggleDropdown('lang')"
+      >
+        <i class="bi bi-globe2 text-lg mr-2"></i>
+        <span class="hidden md:inline">EN</span>
+        <i class="ti ti-chevron-down text-sm"></i>
+      </button>
+
+      <div
+        *ngIf="showLangDropdown"
+        class="absolute mt-2 w-44 bg-card border border-base rounded-lg shadow-lg right-0 z-50 overflow-hidden text-theme"
+      >
+        <a href="#" class="block px-4 py-2 hover:bg-primary/10">AR</a>
+        <a href="#" class="block px-4 py-2 hover:bg-primary/10">DA</a>
+        <a href="#" class="block px-4 py-2 hover:bg-primary/10">DE</a>
+        <a href="#" class="block px-4 py-2 hover:bg-primary/10 text-primary">EN</a>
+        <a href="#" class="block px-4 py-2 hover:bg-primary/10">ES</a>
+        <a href="#" class="block px-4 py-2 hover:bg-primary/10">FR</a>
+        <div class="border-t border-base my-1"></div>
+        <a href="#" class="block px-4 py-2 hover:bg-primary/10 text-primary">
+          Manage Language
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Loader -->
+  <div
+    *ngIf="isLoading"
+    class="fixed inset-0 bg-black/50 flex flex-col items-center justify-center z-[9999]"
+  >
+    <div
+      class="w-12 h-12 border-4 border-t-transparent border-indigo-600 rounded-full animate-spin"
+    ></div>
+    <p class="text-primary mt-3 font-semibold">Logging Out...</p>
+  </div>
+</header>

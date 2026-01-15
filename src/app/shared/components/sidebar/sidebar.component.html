@@ -1,0 +1,372 @@
+<nav
+  class="fixed inset-y-0 left-0 bg-card text-theme border-r border-base z-50 transform transition-all duration-300 ease-in-out rounded-xl margin-custom text-sm"
+  [ngClass]="{
+    'w-64': !isCollapsed,
+    'w-20': isCollapsed,
+    '-translate-x-full': !isSidebarOpen && isMobile,
+    'translate-x-0': isSidebarOpen || !isMobile
+  }"
+>
+  <!-- Header -->
+  <div class="flex items-center justify-between px-4 py-4">
+    <a
+      routerLink="/"
+      class="flex items-center gap-3 transition-all duration-300 cursor-pointer"
+      [ngClass]="{ 'justify-center': isCollapsed }"
+      title="Home"
+    >
+      <div class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center font-bold shadow-lg">
+        AIQ
+      </div>
+      <h1
+        class="text-lg font-semibold text-foreground transition-all duration-300"
+        [ngClass]="{ 'opacity-0 hidden': isCollapsed }"
+      >
+        AssetIQ
+      </h1>
+    </a>
+  </div>
+
+  <!-- Toggle Collapse Button -->
+  <div class="absolute top-5 right-[-14px]">
+    <button
+      (click)="toggleCollapse()"
+      class="group relative flex items-center justify-center w-8 h-8 rounded-full bg-primary text-white shadow-lg hover:opacity-90 transition-all duration-300 ease-in-out cursor-pointer"
+      [attr.title]="isCollapsed ? 'Expand' : 'Collapse'"
+    >
+      <i
+        class="bi text-sm transition-transform duration-300"
+        [ngClass]="isCollapsed ? 'bi-chevron-right' : 'bi-chevron-left'"
+      ></i>
+    </button>
+  </div>
+
+  <!-- Navigation -->
+  <div class="flex flex-col justify-between h-[calc(100vh-100px)] overflow-y-auto px-3 py-4 custom-scrollbar" 
+    [ngClass]="{
+      'overflow-x-hidden': isCollapsed,
+    }"
+  >
+    <ul role="list" class="space-y-1">
+
+      <!-- Dashboard -->
+      <li class="group relative">
+        <a
+          routerLink="/admin/dashboard"
+          routerLinkActive="bg-primary text-white font-semibold"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl transition-all cursor-pointer hover:bg-primary hover:text-primary hover:shadow-sm"
+          title="Dashboard"
+        >
+          <i class="bi bi-house-door text-lg"></i>
+          <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Dashboard</span>
+        </a>
+        <span *ngIf="isCollapsed" class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">Dashboard</span>
+      </li>
+
+      <!-- Reseller -->
+      <li *ngIf="auth.hasPermission('reseller:manage')" class="group relative">
+        <a
+          routerLink="/admin/reseller"
+          routerLinkActive="bg-primary text-white font-semibold"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl transition-all cursor-pointer hover:bg-primary hover:text-primary hover:shadow-sm"
+          title="Reseller"
+        >
+          <i class="bi bi-diagram-3"></i>
+          <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Reseller</span>
+        </a>
+        <span *ngIf="isCollapsed" class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">Reseller</span>
+      </li>
+
+      <!-- Company -->
+      <li *ngIf="auth.hasPermission('company:manage')" class="group relative">
+        <a
+          routerLink="/admin/company"
+          routerLinkActive="bg-primary text-white font-semibold"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl transition-all cursor-pointer hover:bg-primary hover:text-primary hover:shadow-sm"
+          title="Company"
+        >
+          <i class="bi bi-building"></i>
+          <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Company</span>
+        </a>
+        <span *ngIf="isCollapsed" class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">Company</span>
+      </li>
+
+      <!-- Users Dropdown -->
+      <li *ngIf="auth.hasPermission('user:manage')" class="group relative">
+        <button
+          (click)="toggleDropdown('users')"
+          class="flex items-center justify-between w-full px-3 py-2 rounded-xl transition-all cursor-pointer hover:bg-primary hover:text-primary hover:shadow-sm"
+          [ngClass]="{ 'bg-primary text-white': isActiveGroup(['/admin/users','/admin/roles']) }"
+          title="Users"
+        >
+          <div class="flex items-center gap-3">
+            <i class="bi bi-people"></i>
+            <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Users</span>
+          </div>
+          <i *ngIf="!isCollapsed" class="bi transition-transform duration-300" [ngClass]="isOpen['users'] ? 'bi-chevron-down' : 'bi-chevron-right text-muted'"></i>
+        </button>
+        <span *ngIf="isCollapsed" class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">Users</span>
+        <ul *ngIf="isOpen['users'] && !isCollapsed" class="ml-6 mt-1 space-y-1 border-l border-base pl-3">
+          <li><a routerLinkActive="bg-primary" routerLink="/admin/users" class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm cursor-pointer"><i class="bi bi-person-check"></i> Manage Users</a></li>
+          <li><a routerLinkActive="bg-primary" routerLink="/admin/roles" class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm cursor-pointer"><i class="bi bi-person-workspace"></i> Manage Roles</a></li>
+        </ul>
+      </li>
+
+      <!-- Assets Dropdown -->
+      <li *ngIf="auth.hasPermission('asset:manage')" class="group relative">
+        <button
+          (click)="toggleDropdown('assets')"
+          class="flex items-center justify-between w-full px-3 py-2 rounded-xl transition-all cursor-pointer hover:bg-primary hover:text-primary hover:shadow-sm"
+          [ngClass]="{ 'bg-primary text-white': isActiveGroup(['/admin/assetcategory','/admin/assetmaster','/admin/vendors','/admin/licenses','/admin/components','/admin/accessories','/admin/consumables', '/admin/asset/']) }"
+          title="Assets"
+        >
+          <div class="flex items-center gap-3">
+            <i class="bi bi-box-seam"></i>
+            <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Assets</span>
+          </div>
+          <i *ngIf="!isCollapsed" class="bi transition-transform duration-300" [ngClass]="isOpen['assets'] ? 'bi-chevron-down' : 'bi-chevron-right text-muted'"></i>
+        </button>
+        <span *ngIf="isCollapsed" class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">Assets</span>
+        <ul *ngIf="isOpen['assets'] && !isCollapsed" class="ml-6 mt-1 space-y-1 border-l border-base pl-3">
+          <li *ngFor="let link of [
+            { path: '/admin/assetcategory', icon: 'bi-diagram-3', label: 'Asset Categories' },
+            { path: '/admin/assetmaster', icon: 'bi-archive', label: 'Asset Master' },
+            { path: '/admin/vendors', icon: 'bi-shop', label: 'Vendors' },
+            { path: '/admin/licenses', icon: 'bi-file-earmark-text', label: 'Licenses' },
+            { path: '/admin/components', icon: 'bi-cpu', label: 'Components' },
+            { path: '/admin/accessories', icon: 'bi-headphones', label: 'Accessories' },
+            { path: '/admin/consumables', icon: 'bi-droplet-half', label: 'Consumables' }
+          ]">
+            <a routerLinkActive="bg-primary"
+             [routerLink]="link.path" class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm cursor-pointer">
+              <i [class]="'bi ' + link.icon"></i> {{ link.label }}
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Procurement Dropdown -->
+      <li *ngIf="auth.hasPermission('procurement:manage')" class="group relative">
+        <button
+          (click)="toggleDropdown('procurement')"
+          class="flex items-center justify-between w-full px-3 py-2 rounded-xl transition-all cursor-pointer hover:bg-primary hover:text-primary hover:shadow-sm"
+          [ngClass]="{ 'bg-primary text-white': isActiveGroup(['/admin/requisitions/index','/admin/quotations', '/admin/quotation/show/','/admin/purchase-orders','/admin/goods-receipts','/admin/invoices','/admin/units-of-measure','/admin/requisition-types','/admin/capex', '/admin/requisition/show/', '/admin/invoice/show/', 'admin/purchase-order/show/']) }"
+          title="Procurement"
+        >
+          <div class="flex items-center gap-3">
+            <i class="bi bi-cart"></i>
+            <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Procurement</span>
+          </div>
+          <i *ngIf="!isCollapsed" class="bi transition-transform duration-300" [ngClass]="isOpen['procurement'] ? 'bi-chevron-down' : 'bi-chevron-right text-muted'"></i>
+        </button>
+        <span *ngIf="isCollapsed" class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">Procurement</span>
+        <ul *ngIf="isOpen['procurement'] && !isCollapsed" class="ml-6 mt-1 space-y-1 border-l border-base pl-3">
+          <li *ngFor="let link of [
+            { path: '/admin/units-of-measure', icon: 'bi-rulers', label: 'Units of Measure' },
+            { path: '/admin/requisition-types', icon: 'bi-file-earmark-plus', label: 'Requisition Types' },
+            { path: '/admin/requisitions/index', icon: 'bi-file-earmark', label: 'Requisitions (PR)' },
+            { path: '/admin/request-for-quotations', icon: 'bi-file-earmark-text', label: 'Request for Quotations (RFQ)' },
+            { path: 'admin/quotations', icon: 'bi-file-earmark-text', label: 'Quotations' },
+            { path: '/admin/purchase-orders', icon: 'bi-receipt', label: 'Purchase Orders (PO)' },
+            { path: 'admin/goods-receipts', icon: 'bi-box-arrow-in-down', label: 'Goods Receipts (GR)' },
+            { path: '/admin/invoices', icon: 'bi-receipt-cutoff', label: 'Invoices' },
+            
+          ]">
+            <a routerLinkActive="bg-primary" [routerLink]="link.path" class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm cursor-pointer">
+              <i [class]="'bi ' + link.icon"></i> {{ link.label }}
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Finance -->
+      <li *ngIf="auth.hasPermission('finance:manage')" class="group relative">
+        <button
+          (click)="toggleDropdown('finance')"
+          class="flex items-center justify-between w-full px-3 py-2 rounded-xl transition-all cursor-pointer
+                hover:bg-primary hover:text-primary hover:shadow-sm"
+          [ngClass]="{
+            'bg-primary text-white': isActiveGroup([
+              '/admin/chart-of-accounts',
+              '/admin/general-ledger-accounts',
+              '/admin/account_groups',
+              '/admin/tax-codes',
+              '/admin/depreciation-rules',
+              '/admin/asset-classes',
+              '/admin/depreciation-areas',
+              '/admin/depreciation-area/',
+              '/admin/depreciation-keys',
+              '/admin/depreciation-run',
+              '/admin/asset-history',
+              '/admin/finance-postings',
+              '/admin/grir-clearing',
+              '/admin/ap-invoices',
+              '/admin/vendor-reconciliation',
+              '/admin/finance-exports'
+            ])
+          }"
+          title="Finance"
+        >
+          <div class="flex items-center gap-3">
+            <i class="bi bi-cash-coin"></i>
+            <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Finance</span>
+          </div>
+
+          <i *ngIf="!isCollapsed"
+              class="bi transition-transform duration-300"
+              [ngClass]="isOpen['finance'] ? 'bi-chevron-down' : 'bi-chevron-right text-muted'">
+          </i>
+        </button>
+
+        <!-- Tooltip when collapsed -->
+        <span *ngIf="isCollapsed"
+              class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2
+                     rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">
+          Finance
+        </span>
+
+        <ul *ngIf="isOpen['finance'] && !isCollapsed"
+            class="ml-6 mt-1 space-y-1 border-l border-base pl-3">
+
+          <!-- Finance Master Data -->
+          <li class="text-[11px] font-semibold text-muted mt-3">Master Data</li>
+
+          <li><a routerLink="/admin/chart-of-accounts" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-journal-bookmark"></i> Chart of Accounts
+          </a></li>
+
+          <li><a routerLink="/admin/account_groups" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-diagram-3"></i> Account Groups
+          </a></li>
+
+          <li><a routerLink="/admin/general-ledger-accounts" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-journal-check"></i> GL Accounts
+          </a></li>
+
+          <li><a routerLink="/admin/tax-codes" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-percent"></i> Tax Codes
+          </a></li>
+
+          <!-- Fixed Assets -->
+          <li class="text-[11px] font-semibold text-muted mt-3">Fixed Assets</li>
+
+          <li><a routerLink="/admin/assetcategory" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-tags"></i> Asset Classes
+          </a></li>
+
+          <li><a routerLink="/admin/depreciation-areas" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-grid"></i> Depreciation Areas
+          </a></li>
+
+          <li><a routerLink="/admin/depreciation-keys" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-calculator"></i> Depreciation Keys / Rules
+          </a></li>
+
+          <li><a routerLink="/admin/depreciation-run" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-play-btn"></i> Depreciation Run
+          </a></li>
+
+          <li><a routerLink="/admin/asset-history" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-file-earmark-text"></i> Asset History Sheet
+          </a></li>
+
+          <!-- Procurement Finance Integration -->
+          <li class="text-[11px] font-semibold text-muted mt-3">Procurement Integration</li>
+
+          <li><a routerLink="/admin/grir-clearing" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-arrow-left-right"></i> GR/IR Clearing
+          </a></li>
+
+          <li><a routerLink="/admin/vendor-reconciliation" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-building-check"></i> Vendor Reconciliation
+          </a></li>
+
+          <li><a routerLink="/admin/ap-invoices" routerLinkActive="bg-primary"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+            <i class="bi bi-receipt"></i> AP Invoices
+          </a></li>
+
+          <!-- Export -->
+          <li class="text-[11px] font-semibold text-muted mt-3">Integration</li>
+
+          <li>
+            <a routerLink="/admin/finance-exports" routerLinkActive="bg-primary"
+              class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm">
+              <i class="bi bi-cloud-download"></i> ERP Export
+            </a>
+          </li>
+
+        </ul>
+      </li>
+
+      <!-- Plans Dropdown -->
+      <li class="group relative">
+        <button
+          (click)="toggleDropdown('plans')"
+          class="flex items-center justify-between w-full px-3 py-2 rounded-xl transition-all cursor-pointer hover:bg-primary hover:text-primary hover:shadow-sm"
+          [ngClass]="{ 'bg-primary text-white': isActiveGroup(['/admin/plans','/admin/plans-tabs']) }"
+          title="Plans"
+        >
+          <div class="flex items-center gap-3">
+            <i class="bi bi-trophy"></i>
+            <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Plans</span>
+          </div>
+          <i *ngIf="!isCollapsed" class="bi transition-transform duration-300" [ngClass]="isOpen['plans'] ? 'bi-chevron-down' : 'bi-chevron-right text-muted'"></i>
+        </button>
+        <span *ngIf="isCollapsed" class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">Plans</span>
+        <ul *ngIf="isOpen['plans'] && !isCollapsed" class="ml-6 mt-1 space-y-1 border-l border-base pl-3">
+          <li><a routerLinkActive="bg-primary" routerLink="/admin/plans" class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm cursor-pointer"><i class="bi bi-list"></i> Plans</a></li>
+          <li><a routerLinkActive="bg-primary" routerLink="/admin/plans-tabs" class="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-indigo-500 hover:text-white text-sm cursor-pointer"><i class="bi bi-plus-square"></i> Add Menu Tabs</a></li>
+        </ul>
+      </li>
+
+      <!-- Plan Request -->
+      <li class="group relative">
+        <a routerLink="/admin/plan-request" routerLinkActive="bg-primary text-white font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-all cursor-pointer hover:bg-primary hover:text-primary hover:shadow-sm" title="Plan Request">
+          <i class="bi bi-envelope"></i>
+          <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Plan Request</span>
+        </a>
+        <span *ngIf="isCollapsed" class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">Plan Request</span>
+      </li>
+
+      <!-- Coupons -->
+      <li class="group relative">
+        <a routerLink="/admin/coupons" routerLinkActive="bg-primary text-white font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-all cursor-pointer hover:bg-primary hover:text-primary hover:shadow-sm" title="Coupon">
+          <i class="bi bi-gift"></i>
+          <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Coupon</span>
+        </a>
+        <span *ngIf="isCollapsed" class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">Coupon</span>
+      </li>
+
+      <!-- Orders -->
+      <li class="group relative">
+        <a routerLink="/admin/orders" routerLinkActive="bg-primary text-white font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-all cursor-pointer hover:bg-primary hover:text-primary hover:shadow-sm" title="Order">
+          <i class="bi bi-bag-check"></i>
+          <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Order</span>
+        </a>
+        <span *ngIf="isCollapsed" class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">Order</span>
+      </li>
+
+      <!-- Tenant -->
+      <li class="group relative">
+        <a routerLink="/admin/tenant" routerLinkActive="bg-primary text-white font-semibold" class="flex items-center gap-3 px-3 py-2 rounded-xl transition-all cursor-pointer hover:bg-primary hover:text-primary hover:shadow-sm" title="Tenant">
+          <i class="bi bi-building-check"></i>
+          <span [ngClass]="{ 'hidden opacity-0': isCollapsed }">Tenant</span>
+        </a>
+        <span *ngIf="isCollapsed" class="absolute left-[4.5rem] top-1/2 -translate-y-1/2 text-sm bg-primary text-white py-1 px-2 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap">Tenant</span>
+      </li>
+
+    </ul>
+  </div>
+</nav>

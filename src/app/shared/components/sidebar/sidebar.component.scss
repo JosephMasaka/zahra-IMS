@@ -1,0 +1,65 @@
+.sidebar-button {
+  right: -15px;
+  top: 20px;
+}
+
+/* Elegant collapsed sidebar submenu behavior */
+.sidebar-collapsed {
+  li {
+    position: relative;
+  }
+
+  .submenu-hover {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 230px;
+    background-color: rgb(var(--color-card));
+    border: 1px solid rgb(var(--color-border));
+    border-radius: 0.75rem;
+    padding: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(10px);
+    transition: all 0.25s ease-in-out;
+    z-index: 50;
+  }
+
+  li:hover > .submenu-hover,
+  li.active-popup > .submenu-hover {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  .submenu-hover a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: rgb(var(--color-text));
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .submenu-hover a:hover {
+    background-color: rgba(var(--color-primary), 0.15);
+    color: rgb(var(--color-primary));
+  }
+}
+
+/* Dark theme support */
+.theme-dark .submenu-hover {
+  background-color: rgb(var(--color-card));
+  border-color: rgb(var(--color-border));
+  color: rgb(var(--color-text));
+}
+
+.margin-custom{
+  margin-top: 10px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  margin-left: 10px;
+}
